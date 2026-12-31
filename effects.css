@@ -1,0 +1,204 @@
+#weather-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #112d4e;
+}
+
+#weather-background div {
+  position: absolute;
+  display: block;
+}
+
+/* sky: smooth gradient over the whole screen */
+#weather-background.time-day.weather-clear {
+  background: linear-gradient(160deg, #0c4a6e, #0369a1 55%, #0ea5e9);
+}
+
+#weather-background.time-day.weather-cloudy {
+  background: linear-gradient(160deg, #334155, #475569 55%, #64748b);
+}
+
+#weather-background.weather-rainy,
+#weather-background.weather-thunderstorm {
+  background: linear-gradient(160deg, #020617, #0f172a 55%, #334155);
+}
+
+#weather-background.time-day.weather-snowy {
+  background: linear-gradient(160deg, #1e293b, #334155 55%, #64748b);
+}
+
+#weather-background.time-day.weather-misty {
+  background: linear-gradient(160deg, #3f3f46, #52525b 55%, #71717a);
+}
+
+#weather-background.time-night {
+  background: linear-gradient(160deg, #020617, #0f172a 55%, #1e1b4b);
+}
+
+/* sun and moon */
+.sun,
+.moon {
+  top: 7%;
+  right: 9%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+}
+
+#weather-background .sun,
+#weather-background .moon,
+#weather-background .star {
+  display: none;
+}
+
+#weather-background.time-day.weather-clear .sun {
+  display: block;
+  background: #fde047;
+  box-shadow:
+    0 0 40px 15px #facc15,
+    0 0 120px 60px rgba(251, 146, 60, 0.6);
+  animation: twinkle-glow 3s ease-in-out infinite alternate;
+}
+
+#weather-background.time-night .moon {
+  display: block;
+  box-shadow: inset -24px 8px 0 0 #f1f5f9;
+  filter: drop-shadow(0 0 14px #cbd5e1);
+}
+
+#weather-background.time-night .star {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle-glow {
+  from {
+    opacity: 0.5;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* clouds */
+.cloud {
+  width: 200px;
+  height: 120px;
+  left: -240px;
+  opacity: 0.4;
+  animation: drift-across linear infinite;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath fill='%23fff' d='M6 13a5 5 0 0 1-.6-9.960A7 7 0 0 1 18.4 5.04 4 4 0 0 1 18 13Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+#weather-background.weather-clear .cloud {
+  display: none;
+}
+
+@keyframes drift-across {
+  to {
+    transform: translateX(calc(100vw + 480px));
+  }
+}
+
+/* rain and snow */
+.raindrop {
+  top: -10vh;
+  width: 2px;
+  height: 18px;
+  background: rgba(186, 230, 253, 0.7);
+  animation: fall-down linear infinite;
+}
+
+.snowflake {
+  top: -10vh;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  animation: fall-down linear infinite;
+}
+
+@keyframes fall-down {
+  to {
+    transform: translate(-20px, 115vh);
+  }
+}
+
+#weather-background.weather-thunderstorm::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  animation: lightning-flash 6s infinite;
+}
+
+@keyframes lightning-flash {
+
+  0%,
+  92%,
+  96%,
+  100% {
+    opacity: 0;
+  }
+
+  94% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  #weather-background *,
+  #weather-background::after {
+    animation: none !important;
+  }
+}
+
+/* hide stars in bad weather */
+#weather-background.time-night.weather-rainy .star,
+#weather-background.time-night.weather-thunderstorm .star,
+#weather-background.time-night.weather-snowy .star,
+#weather-background.time-night.weather-misty .star {
+  display: none;
+}
+
+/* weather info card */
+.user-info-container {
+  max-width: 640px;
+  padding: 2rem 1.5rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(1px);
+}
+
+.user-info-container .parameter-container {
+  width: 100%;
+  gap: 12px;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.user-info-container .parameter {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+}
+
+@media (max-width: 768px) {
+  .user-info-container .parameter {
+    flex: none;
+  }
+}
