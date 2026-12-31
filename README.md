@@ -9,7 +9,7 @@
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
 ![OpenWeather](https://img.shields.io/badge/OpenWeather_API-EB6E4B?style=for-the-badge)
 
-### 🔗 [Live Demo](PASTE_VERCEL_LINK_HERE)
+### 🔗 [Live Demo](https://weather-app-three-eta-60.vercel.app)
 
 [Preview](#-preview) · [Features](#-features) · [How It Works](#-how-it-works) · [Getting Started](#️-getting-started) · [Roadmap](#-roadmap)
 
@@ -24,16 +24,16 @@ A responsive weather app built with vanilla JavaScript, with no frameworks or bu
 ## 📸 Preview
 
 ### Grant Location Access
-![Location Access](location-access.png)
+![Location Access](./location-access.png)
 
 ### Rainy Weather
-![Rainy Weather](rainy-weather.png)
+![Rainy Weather](./rainy-weather.png)
 
 ### Night Weather
-![Night Weather](night-weather.png)
+![Night Weather](./night-weather.png)
 
 ### Thunderstorm Weather
-![Thunderstorm Weather](thunderstorm-weather.png)
+![Thunderstorm Weather](./thunderstorm-weather.png)
 
 ## ✨ Features
 
