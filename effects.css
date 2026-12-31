@@ -202,3 +202,100 @@
     flex: none;
   }
 }
+
+/* ===== fit everything in one screen ===== */
+/* stops the h1 top margin from adding extra page scroll */
+.wrapper {
+  display: flow-root;
+  padding-bottom: 12px;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+h1 {
+  margin-block: clamp(12px, 3.5vh, 40px);
+  font-size: clamp(1.4rem, 4.5vh, 2rem);
+}
+
+.tap-container {
+  margin-top: clamp(12px, 6vh, 64px);
+}
+
+.weather-container {
+  margin-block: clamp(16px, 6vh, 64px) 0;
+}
+
+.form-container {
+  margin-bottom: clamp(12px, 4vh, 48px);
+}
+
+/* weather card */
+.user-info-container {
+  max-width: 560px;
+  padding: clamp(10px, 2vh, 24px) 20px;
+}
+
+.user-info-container p {
+  font-size: clamp(1rem, 2.8vh, 1.4rem);
+}
+
+.user-info-container .name {
+  margin-bottom: 2px;
+}
+
+.user-info-container .name p {
+  font-size: clamp(1.3rem, 4vh, 2rem);
+}
+
+.user-info-container img[data-weatherIcon] {
+  width: clamp(48px, 9vh, 80px);
+  height: clamp(48px, 9vh, 80px);
+}
+
+.user-info-container p[data-temp] {
+  font-size: clamp(1.8rem, 6vh, 2.75rem);
+}
+
+/* three boxes always in one row, on mobile too */
+.user-info-container .parameter-container {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin-top: clamp(6px, 1.5vh, 20px);
+  padding-top: clamp(6px, 1.5vh, 20px);
+}
+
+.user-info-container .parameter {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+  padding: clamp(6px, 1.2vh, 14px) 4px;
+  gap: 2px;
+}
+
+.user-info-container .parameter img {
+  width: clamp(28px, 5.5vh, 46px);
+  height: clamp(28px, 5.5vh, 46px);
+}
+
+.user-info-container .parameter p:first-of-type {
+  font-size: clamp(0.7rem, 2.2vh, 1.05rem);
+}
+
+.user-info-container .parameter p:last-of-type {
+  font-size: clamp(0.75rem, 2.2vh, 1rem);
+}
+
+/* location and error screens */
+.grant-location-container img {
+  margin-bottom: clamp(8px, 2vh, 32px);
+}
+
+.api-error-container img {
+  width: auto;
+  max-width: 100%;
+  height: 30vh;
+  max-height: 300px;
+}
