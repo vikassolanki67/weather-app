@@ -33,7 +33,7 @@ A responsive weather app built with vanilla JavaScript, with no frameworks or bu
 ![Night Weather](./night-weather.png)
 
 ### Thunderstorm Weather
-![Thunderstorm Weather](./thunderstorm-weather.png)
+![Thunderstorm Weather](Thunderstorm-weather.png)
 
 ## ✨ Features
 
